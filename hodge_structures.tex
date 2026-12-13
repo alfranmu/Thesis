@@ -1,7 +1,81 @@
 
-\section{Kahler varieties}
+\section{Singular cohomology}
 
 
+
+
+\section{De Rham cohomology}
+
+If we let AkC (X ) denote the space of complex differential forms of degree k
+on X , i.e. the C ∞ sections of the vector bundle ␄kX,C , then we also have the
+exterior differential
+d : AkC (X ) → Ak+1
+C (X ),
+which satisﬁes d ◦ d = 0. We then deﬁne the kth de Rham cohomology group
+of X by
+␄
+␃
+Ker d : AkC (X ) → Ak+1
+C (X )
+k
+H (X, C) =
+␃
+␄.
+k
+Im d : Ak−1
+C (X ) → AC (X )
+
+\section{Harmonic forms}
+
+
+\section{Kähler manifolds}
+
+A Hermitian structure $h$ is a sesquilinear form written
+\[
+    h = g - i\omega,
+\]
+where $g$ is a Riemannian metric and $\omega$ is a $2$-form called a Kähler form, which is of type $(1, 1)$ for the almost complex structure $J$, as follows from the invariance of $h$ under $J$: $h(u, v) = h(Ju, Jv)$.
+
+A Kähler manifold is a complex manifold equipped with a Hermitian metric
+whose Kähler form satisﬁes the condition dω = 0.
+
+
+
+
+\begin{definition}
+    We say that the Hermitian metric $h$ is Kähler if $I$ is integrable and the $2$-form $\omega$ is closed.
+\end{definition}
+
+\begin{lemma}
+    The volume form associated to a Hermitian metric $h$ on $M$ is equal to $\dfrac{\omega^n}{n!}$.
+\end{lemma}
+
+
+\begin{proposition}
+    Let $X$ be an $n$-dimensional complex manifold, and let $h$ be a Kähler metric on $X$. Then, in the neighbourhood of each point $x$ of $X$, there exist holomorphic coordinates $z_1, \dots, z_n$, centred at $x$, such that the matrix
+    \[
+        h_{ij} = h\!\left(\frac{\partial}{\partial z_i}, \frac{\partial}{\partial z_j}\right)
+    \]
+    of $h$ in these coordinates is equal to $I_n + O\!\left(\sum_i |z_i|^2\right)$.
+\end{proposition}
+
+\begin{corollary}
+    Under the same hypothesis, if $\alpha$ is a $k$-harmonic form, then its components of type $(p, q)$ are also harmonic.
+\end{corollary}
+
+\begin{corollary}
+    We have the decomposition as a direct sum
+    \[
+        \mathcal{H}^k(X) = \bigoplus_{p+q=k} \mathcal{H}^{p,q},
+    \]
+    where $\mathcal{H}^{p,q}$ is the set of forms of type $(p, q)$ which are harmonic for $d$. By Theorem 6.7, this is also the set of forms of type $(p, q)$ which are harmonic for $\bar{\partial}$.
+\end{corollary}
+
+We showed (Theorem 5.23) that if $X$ is compact, then we have an isomorphism $\mathcal{H}^k(X) \cong H^k(X, \mathbb{C})$, where $\mathcal{H}^k(X)$ is the set of complex-valued harmonic forms for the Laplacian associated to any metric on $X$. When the metric is Kähler, then by Corollary 6.10 we have the decomposition of harmonic forms into harmonic forms of type $(p, q)$. Thus, we have an induced decomposition
+\[
+    H^k(X, \mathbb{C}) = \bigoplus_{p+q=k} H^{p,q}.
+\]
+This decomposition is called the Hodge decomposition of the cohomology of a compact Kähler manifold.
 
 \section{Pure Hodge structures}
 
