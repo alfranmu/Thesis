@@ -1,93 +1,459 @@
 
-\section{Kahler varieties}
+\section{A brief note on cohomology theories}
 
-
-
-\section{Pure Hodge structures}
-
-\begin{Definition}
-A \emph{pure Hodge structure} of weight $k$ consists of a finitely generated $\mathbb{Z}$-module $V_{\mathbb{Z}}$ together with a decomposition of its complexification
-\[
-V_{\mathbb{C}} := V_{\mathbb{Z}} \otimes_{\mathbb{Z}} \mathbb{C}
-= \bigoplus_{p+q=k} V^{p,q},
-\]
-called the \emph{Hodge decomposition}, such that $\overline{V^{p,q}} = V^{q,p}$, where the overline denotes complex conjugation.
-
-\end{Definition}
-
-Associated to a pure Hodge structure of weight $k$, one defines a decreasing filtration of $V_{\mathbb{C}}$, called the \emph{Hodge filtration}, by setting
-\[
-F^p\bigl(V_{\mathbb{C}}\bigr) := \bigoplus_{i \geq p} V^{i,k-i}.
-\]
-This construction yields a finite decreasing filtration $V_{\mathbb{C}} = F^0\bigl(V_{\mathbb{C}}\bigr) \supseteq
-F^1\bigl(V_{\mathbb{C}}\bigr) \supseteq \cdots \supseteq \{0\}.$
-
-
-Conversely, a pure Hodge structure of weight $k$ can be equivalently described by a decreasing filtration
-$F^\bullet\bigl(V_{\mathbb{C}}\bigr)$ satisfying
-\[
-V_{\mathbb{C}} =
-F^p\bigl(V_{\mathbb{C}}\bigr)
-\oplus
-\overline{F^{k-p+1}\bigl(V_{\mathbb{C}}\bigr)}
-\quad \text{for all } p.
-\]
-In this case, the Hodge decomposition is recovered as
-\[
-V^{p,q}
-=
-F^p\bigl(V_{\mathbb{C}}\bigr)
-\cap
-\overline{F^q\bigl(V_{\mathbb{C}}\bigr)},
-\qquad p+q = k.
-\]
-
-\begin{Example}
-	Weight filtration computation
-\end{Example}
-
-\section{Mixed Hodge structures}
-
-
-A \emph{mixed Hodge structure} on a finitely generated $\mathbb{Z}$-module
-$V_{\mathbb{Z}}$ consists of the following data:
-\begin{itemize}
-    \item an increasing filtration
-    $W_\bullet\bigl(V_{\mathbb{Q}}\bigr)$ on
-    $V_{\mathbb{Q}} := V_{\mathbb{Z}} \otimes_{\mathbb{Z}} \mathbb{Q}$,
-    called the \emph{weight filtration},
+\begin{definition}
+    A \emph{chain complex} $M_\bullet$ of $R$-modules is a sequence of homomorphisms
     \[
-    \cdots \subseteq
-    W_{k-1}\bigl(V_{\mathbb{Q}}\bigr)
-    \subseteq
-    W_k\bigl(V_{\mathbb{Q}}\bigr)
-    \subseteq
-    W_{k+1}\bigl(V_{\mathbb{Q}}\bigr)
-    \subseteq \cdots;
+        \cdots \to M_{n+1} \xrightarrow{\ \alpha_{n+1}\ } M_n \xrightarrow{\ \alpha_n\ } M_{n-1} \xrightarrow{\ \alpha_{n-1}\ } M_{n-2} \to \cdots
     \]
-    \item a decreasing filtration
-    $F^\bullet\bigl(V_{\mathbb{C}}\bigr)$ on
-    $V_{\mathbb{C}} := V_{\mathbb{Z}} \otimes_{\mathbb{Z}} \mathbb{C}$,
-    called the \emph{Hodge filtration},
+    such that $\alpha_n \circ \alpha_{n+1} = 0$ for every $n \in \ZZ$. The maps $\alpha_n : M_n \to M_{n-1}$ are called \emph{boundary maps}.
+\end{definition}
+
+We say that $M_\bullet$ is \emph{exact at $M_n$} if $\operatorname{im}(\alpha_{n+1}) = \ker(\alpha_n)$, and it is \emph{exact} if it is exact at $M_n$ for every $n$.
+
+\begin{definition}
+    A \emph{cochain complex} $M^\bullet$ of $R$-modules is a sequence of homomorphisms
     \[
-    V_{\mathbb{C}} =
-    F^0\bigl(V_{\mathbb{C}}\bigr)
-    \supseteq
-    F^1\bigl(V_{\mathbb{C}}\bigr)
-    \supseteq \cdots \supseteq \{0\}.
+        \cdots \to M^{n-1} \xrightarrow{\ \alpha^{n-1}\ } M^n \xrightarrow{\ \alpha^n\ } M^{n+1} \xrightarrow{\ \alpha^{n+1}\ } M^{n+2} \to \cdots
     \]
-\end{itemize}
-For each integer $k$, the $k$-th \emph{graded piece} of the weight filtration is defined as the quotient
+    such that $\alpha^n \circ \alpha^{n-1} = 0$ for every $n \in \ZZ$. The maps $\alpha^n$ are called \emph{coboundary maps}.
+\end{definition}
+
+
+Since $\alpha_n \circ \alpha_{n+1} = 0$, we have $\operatorname{im}(\alpha_{n+1}) \subseteq \ker(\alpha_n)$. The elements of $\ker(\alpha_n)$ are called \emph{cycles} and those of $\operatorname{im}(\alpha_{n+1})$ are called \emph{boundaries}; for cochain complexes they are called \emph{cocycles} and \emph{coboundaries}, respectively.
+
+\begin{definition}
+    Let $M_\bullet$ be a chain complex. Its \emph{$n$-th homology module} is
+    \[
+        H_n(M_\bullet) := \frac{\ker \alpha_n}{\operatorname{im} \alpha_{n+1}}.
+    \]
+    For a cochain complex $M^\bullet$, its \emph{$n$-th cohomology module} is
+    \[
+        H^n(M^\bullet) := \frac{\ker \alpha^n}{\operatorname{im} \alpha^{n-1}}.
+    \]
+    When the modules are abelian groups, we speak of the \emph{homology} (resp.\ \emph{cohomology}) \emph{group}.
+\end{definition}
+
+By definition, a complex is exact at $M_n$ if and only if $H_n(M_\bullet) = 0$, so the homology measures the failure of exactness.
+
+
+\subsection{Singular Cohomology}
+One of the simplest, yet more useful examples of a homological algebra is the singular (co)homology. Let $X$ be a topological space and $R$ be one of the rings $\ZZ$, $\QQ$, $\RR$ or $\CC$. 
+
+
+Denote by $\Delta^n$ the standard $n$-simplex. A \emph{singular $n$-simplex} of $X$ is a continuous map $\sigma : \Delta^n \to X$. Let $C_n(X)$ be the free abelian group on the singular $n$-simplices of $X$ and $\partial_n : C_n(X) \to C_{n-1}(X)$ the boundary maps, defined by the alternating sum of the restrictions of $\sigma$ to the faces of $\Delta^n$, satisfy $\partial_{n-1} \circ \partial_n = 0$. We thus obtain the \emph{singular chain complex} of $X$:
 \[
-\operatorname{Gr}_k^W\bigl(V_{\mathbb{Q}}\bigr) := W_k\bigl(V_{\mathbb{Q}}\bigr) / W_{k-1}\bigl(V_{\mathbb{Q}}\bigr).
+    \cdots \xrightarrow{\ \partial_{n+1}\ } C_n(X) \xrightarrow{\ \partial_n\ } C_{n-1}(X) \xrightarrow{\ \partial_{n-1}\ } \cdots \xrightarrow{\ \partial_1\ } C_0(X) \longrightarrow 0.
 \]
-These data are required to satisfy the condition that, for each integer $k$, the induced filtration
-$F^\bullet$ on the complexified graded piece
+Its homology groups $H_k(X; \ZZ) = \ker \partial_k / \operatorname{im} \partial_{k+1}$ are the \emph{singular homology groups}\footnote{Since no other homology theory is used in this work, we omit the subscript $\mathrm{sing}$ for homology.} of $X$; for a ring $R$, the groups $H_k(X; R)$ are the homology of the complex $C_\bullet(X) \otimes_{\ZZ} R$.
+
+Applying the functor $\operatorname{Hom}(-, R)$ to the chain complex, we obtain the dual of each $C_n(X)$ and a new complex.
+
+\begin{definition}
+    The \emph{singular cochain complex} of $X$ with coefficients in $R$ is the complex
+    \[
+        0 \longrightarrow C^0(X; R) \xrightarrow{\ \delta^0\ } C^1(X; R) \xrightarrow{\ \delta^1\ } \cdots \xrightarrow{\ \delta^{n-1}\ } C^n(X; R) \xrightarrow{\ \delta^n\ } C^{n+1}(X; R) \longrightarrow \cdots,
+    \]
+    where $C^n(X; R) := \operatorname{Hom}(C_n(X), R)$ is the $R-module$ of \emph{singular $n$-cochains}, and the \emph{coboundary map} $\delta^n : C^n(X; R) \to C^{n+1}(X; R)$ is given by $\delta^n(\varphi) = \varphi \circ \partial_{n+1}$.
+\end{definition}
+
+Since $\partial_n \circ \partial_{n+1} = 0$, we have $\delta^{n+1} \circ \delta^n = 0$, so this is indeed a complex.
+
+\begin{definition}
+    The \emph{$n$-th singular cohomology module} of $X$ with coefficients in $R$ is
+    \[
+        H^n_{\mathrm{sing}}(X; R) := \frac{\ker \delta^n}{\operatorname{im} \delta^{n-1}},
+    \]
+    where we set $C^{-1}(X; R) = 0$.
+\end{definition}
+
+The universal coefficient theorem (cf.\ \cite[Thm.~3.2]{hatcherAlgebraicTopology2002}) shows that the cohomology of $X$ with coefficients in any ring $R$ is determined by its integral singular homology. From it we obtain the following useful consequence for coefficients in a field of characteristic zero.
+
+\begin{proposition}\label{prop:universal-coefficients}
+    Let $X$ be a topological space and let $\mathbb{K} \in \{\QQ, \RR, \CC\}$. Suppose that the groups $H_k(X; \ZZ)$ are finitely generated for all $k \geq 0$. Then there are canonical isomorphisms
+    \[
+        H^k_{\mathrm{sing}}(X; \mathbb{K}) \cong H^k_{\mathrm{sing}}(X; \ZZ) \otimes_{\ZZ} \mathbb{K},
+    \]
+    \[
+        H^k_{\mathrm{sing}}(X; \CC) \cong H^k_{\mathrm{sing}}(X; \QQ) \otimes_{\QQ} \CC \cong H^k_{\mathrm{sing}}(X; \RR) \otimes_{\RR} \CC,
+    \]
+    and the dimension $\dim_{\mathbb{K}} H^k_{\mathrm{sing}}(X; \mathbb{K})$ is finite and independent of the field $\mathbb{K}$.
+\end{proposition}
+
+\begin{proof}
+    It follows easily from \cite[Cor.~56.1, Cor.~56.4]{munkresElementsAlgebraicTopology1984}.
+\end{proof}
+
+\begin{definition}
+    Under the hypothesis of Proposition~\ref{prop:universal-coefficients}, the common value
+    \[
+        b_k(X) := \dim_{\mathbb{K}} H^k_{\mathrm{sing}}(X; \mathbb{K}), \qquad \mathbb{K} \in \{\QQ, \RR, \CC\},
+    \]
+    is called the \emph{$k$-th Betti number} of $X$.
+\end{definition}
+
+Betti numbers are topological invariants, since a homeomorphism induces isomorphisms in singular cohomology.
+
+
+\subsection{De Rham Cohomology}
+Throughout this section, let $X$ be a complex manifold. Since $X$ is a topological space, we can define its singular cohomology. Nonetheless, well focus on a new theory of cohomology based in differential forms.
+
+
+Let $\mathcal{A}^k(X)$ denote the space of smooth real-valued differential $k$-forms on $X$, and let $d : \mathcal{A}^k(X) \to \mathcal{A}^{k+1}(X)$ be the exterior derivative. Since $d \circ d = 0$, we obtain the \emph{de Rham complex}
 \[
-\operatorname{Gr}_k^W\bigl(V_{\mathbb{C}}\bigr)
-:=
-\operatorname{Gr}_k^W\bigl(V_{\mathbb{Q}}\bigr)
-\otimes_{\mathbb{Q}} \mathbb{C}
+    0 \longrightarrow \mathcal{A}^0(X) \xrightarrow{\ d\ } \mathcal{A}^1(X) \xrightarrow{\ d\ } \cdots \xrightarrow{\ d\ } \mathcal{A}^k(X) \xrightarrow{\ d\ } \mathcal{A}^{k+1}(X) \longrightarrow \cdots.
 \]
-defines a pure Hodge structure of weight $k$.
-\end{Definition}
+For this cochain complex, we define its cohomology as
+\begin{definition}
+    The \emph{$k$-th de Rham cohomology group} of $X$ is the real vector space
+    \[
+        H^k_{\mathrm{dR}}(X; \RR) := \frac
+From now on we will write mkH^k(;, RR) and mkH^k(; CCX) for the Rham modules of cohomology and mkH^k(X,ZZ) for the singular cohomology with coefficients on mkZZ
+
+
+	{\ker\big(d : \mathcal{A}^k(X) \to \mathcal{A}^{k+1}(X)\big)}{\operatorname{im}\big(d : \mathcal{A}^{k-1}(X) \to \mathcal{A}^{k}(X)\big)},
+    \]
+    where we set $\mathcal{A}^{-1}(X) = 0$. That is, it is the space of closed $k$-forms modulo the exact ones.
+\end{definition}
+
+\begin{definition}
+    Let $\mathcal{A}^k(X; \CC) = \mathcal{A}^k(X) \otimes_{\RR} \CC$ be the space of smooth complex-valued $k$-forms, with $d$ extended $\CC$-linearly. The \emph{complexified de Rham cohomology} of $X$ is
+    \[
+        H^k_{\mathrm{dR}}(X; \CC) := \frac{\ker\big(d : \mathcal{A}^k(X; \CC) \to \mathcal{A}^{k+1}(X; \CC)\big)}{\operatorname{im}\big(d : \mathcal{A}^{k-1}(X; \CC) \to \mathcal{A}^{k}(X; \CC)\big)}.
+    \]
+    It is a complex vector space, and $H^k_{\mathrm{dR}}(X; \CC) \cong H^k_{\mathrm{dR}}(X; \RR) \otimes_{\RR} \CC$.
+\end{definition}
+
+Complex conjugation acts on $\mathcal{A}^k(X; \CC)$ by $\omega \otimes z \mapsto \omega \otimes \bar{z}$ and satisfies $d\bar{\omega} = \overline{d\omega}$. Hence it descends to an antilinear involution of $H^k_{\mathrm{dR}}(X; \CC)$, whose fixed points are exactly $H^k_{\mathrm{dR}}(X; \RR)$.
+
+The de Rham cohomology is closely related with singular cohomology.
+
+\begin{theorem}[de Rham]\label{thm:de-rham}
+    Let $X$ be a smooth manifold. For every $k \geq 0$ there are canonical isomorphisms
+    \[
+        H^k_{\mathrm{dR}}(X; \RR) \cong H^k_{\mathrm{sing}}(X; \RR) \qquad \text{and} \qquad H^k_{\mathrm{dR}}(X; \CC) \cong H^k_{\mathrm{sing}}(X; \CC),
+    \]
+    induced by integrating differential forms over smooth singular simplices.
+\end{theorem}
+
+\begin{proof}
+    See \cite[Thm.~4.7]{voisinHODGETHEORYCOMPLEX}.
+\end{proof}
+
+
+
+In particular, if $X$ is compact, its singular homology groups are finitely generated, so the Betti numbers of $X$ are defined and
+\[
+    b_k(X) = \dim_{\RR} H^k_{\mathrm{dR}}(X; \RR) = \dim_{\CC} H^k_{\mathrm{dR}}(X; \CC).
+\]
+
+
+Some texts state an additional isomorphism with the sheaf cohomology of the constant sheaf. We omit sheaf theory in this work; the reader may consult \cite{voisinHODGETHEORYCOMPLEX, vakilRisingSeaFoundations2025, griffithsPrinciplesAlgebraicGeometry} for more details on sheaves and sheaf cohomology.
+
+From now on we will write $H^k(X; \RR)$ and $H^k(X; \CC)$ for the Rham modules of cohomology and $H^k(X,\ZZ)$ for the singular cohomology with coefficients on $\ZZ$, by theorem \ref{thm:de-rham} and proposition \ref{prop:universal-coefficients} we have the relations.
+\[
+	H^k(X;\ZZ) \otimes \RR = H^k(X,\RR), \quad H^k(X;\ZZ) \otimes \RR = H^k(X,\CC), \quad H^k(X;\RR) \otimes \CC = H^k(X,\CC)
+\]
+
+If instead of considering differential forms, restrict to the compactly supported forms, that is $\omega \in A^k(X)$ such that
+\[
+	\operatorname{sup}(\omega) := \overline{\{x \in X: \omega(x)=0\}}
+\] 
+then, we have a cochain complex with the differential operator and then can define its cohomology modules 
+\[
+	H_c^k(X;\RR)
+\]
+
+If $X$ is a compact variety both cohomologies coincide: 
+
+
+
+
+
+\begin{theorem}[Poincaré duality]
+	if M is an orientable manifold of dimension n, whose cohomology is not necessarily finite dimensional, then  Hq(M) = (H,'-q(M))*
+\end{theorem}
+\begin{proof}
+	See \cite{bottDifferentialFormsAlgebraic1995} p.44 and remark 5.7
+\end{proof}
+
+\section{Complex manifolds}
+
+% This section collects the notions of complex differential geometry that are used in Section~\ref{sec:nonabelian-hodge} and in Chapter~\ref{chap:cohomology}. We follow \cite{voisinHODGETHEORYCOMPLEX}. Throughout, $X$ is a smooth manifold of dimension $2n$ and $T_{\RR}X$ denotes its real tangent bundle.
+
+\begin{definition}
+    An \emph{almost complex structure} on $X$ is an endomorphism $I$ of $T_{\RR}X$ such that $I^2 = -\mathrm{id}$.
+\end{definition}
+
+An almost complex structure endows every tangent space of $X$ with the structure of a complex vector space, in which multiplication by $i$ is given by $I$.
+
+\begin{definition}
+    A \emph{complex structure} on $X$ is a covering of $X$ by open sets $U_i$, together with diffeomorphisms $\phi_i : U_i \to \phi_i(U_i)$ onto open subsets of $\CC^n$, in such a way that the transition maps
+    \[
+        \phi_j \circ \phi_i^{-1} : \phi_i(U_i \cap U_j) \to \phi_j(U_i \cap U_j)
+    \]
+    are holomorphic. A manifold endowed with a complex structure is called a \emph{complex manifold}, and the maps $\phi_i$ are called \emph{holomorphic charts}.
+\end{definition}
+
+\begin{proposition}\label{prop:complex-implies-almost-complex}
+    Every complex manifold $X$ has a canonical almost complex structure.
+\end{proposition}
+
+\begin{proof}
+    Let $\phi_i : U_i \to \phi_i(U_i) \subseteq \CC^n$ be holomorphic charts covering $X$. The differential of $\phi_i$ identifies the real tangent bundle of $U_i$ with the trivial bundle:
+    \[
+        T_{\RR} U_i \cong U_i \times \CC^n.
+    \]
+    On each $U_i \times \CC^n$ let $I_i$ be the endomorphism $(u, z) \mapsto (u, iz)$; clearly $I_i^2 = -\mathrm{id}$. On an overlap $U_i \cap U_j$, the transition map $\phi_j \circ \phi_i^{-1}$ is holomorphic, so its real differential is $\CC$-linear and therefore commutes with multiplication by $i$. Hence $I_i = I_j$ on $U_i \cap U_j$, and the local endomorphisms glue to a global endomorphism $I$ of $T_{\RR}X$ with $I^2 = -\mathrm{id}$.
+\end{proof}
+
+% The converse does not hold in general: an almost complex structure comes from a complex structure only if it is integrable (Newlander--Nirenberg theorem).
+
+From now on, $X$ is a complex manifold of complex dimension $n$, equipped with the almost complex structure $I$ of Proposition~\ref{prop:complex-implies-almost-complex}.
+
+\begin{definition}
+    Let $\{(U_i, \phi_i)\}$ be holomorphic charts covering $X$, and let $\phi_{ij} := \phi_j \circ \phi_i^{-1}$. The \emph{holomorphic tangent bundle} $TX$ is the holomorphic vector bundle of rank $n$ obtained by gluing the trivial bundles $U_i \times \CC^n$ along the overlaps $U_i \cap U_j$ via
+    \[
+        (u, v) \longmapsto \big( u, J_{ij}(u)\, v \big), \qquad J_{ij}(u) = \left( \frac{\partial \phi_{ij}^k}{\partial z_l}\big(\phi_i(u)\big) \right)_{k,l},
+    \]
+    that is, its transition functions are the holomorphic Jacobian matrices of the changes of coordinates.
+\end{definition}
+
+Let $T_{\CC}X := T_{\RR}X \otimes_{\RR} \CC$ be the complexified tangent bundle. Complex conjugation acts on it, and $I$ extends $\CC$-linearly to $T_{\CC}X$. Since $I^2 = -\mathrm{id}$, its only possible eigenvalues are $\pm i$.
+
+\begin{definition}
+    We define
+    \[
+        T^{1,0}X := \ker(I - i) \qquad \text{and} \qquad T^{0,1}X := \ker(I + i),
+    \]
+    the subbundles of $T_{\CC}X$ of eigenvectors of $I$ for the eigenvalues $i$ and $-i$, respectively.
+\end{definition}
+
+Complex conjugation exchanges the two eigenspaces, so $T^{0,1}X = \overline{T^{1,0}X}$.
+
+\begin{proposition}\label{prop:tangent-decomposition}
+    The following hold.
+    \begin{enumerate}
+        \item $T_{\CC}X = T^{1,0}X \oplus T^{0,1}X$.
+        \item The map $T_{\RR}X \to T^{1,0}X$, $v \mapsto \tfrac{1}{2}(v - iIv)$, is an isomorphism of complex vector bundles, where $T_{\RR}X$ is regarded as a complex bundle via $I$. In particular, the holomorphic tangent bundle $TX$ is isomorphic to $T^{1,0}X$.
+    \end{enumerate}
+\end{proposition}
+
+Dually, let $T^*_{\CC}X$ be the complexified cotangent bundle, that is, the dual of $T_{\CC}X$. The decomposition of Proposition~\ref{prop:tangent-decomposition} induces a decomposition
+\[
+    T^*_{\CC}X = (T^{1,0}X)^* \oplus (T^{0,1}X)^*.
+\]
+
+From now on we denote the cotangent bundles by the letter $\Omega$, writing the space $X$ in parentheses instead of as a subscript:
+\[
+    \Omega^1_{\CC}(X) := T^*_{\CC}X, \qquad \Omega^{1,0}(X) := (T^{1,0}X)^*, \qquad \Omega^{0,1}(X) := (T^{0,1}X)^*,
+\]
+so that
+\[
+    \Omega^1_{\CC}(X) = \Omega^{1,0}(X) \oplus \Omega^{0,1}(X).
+\]
+By Proposition~\ref{prop:tangent-decomposition}, $\Omega^{1,0}(X)$ is the dual of the holomorphic tangent bundle $TX$; it is called the \emph{holomorphic cotangent bundle}. For $k \geq 0$, $\Omega^k_{\CC}(X) := \Lambda^k\, \Omega^1_{\CC}(X)$ denotes the $k$-th exterior power.
+
+In holomorphic local coordinates $z_1, \dots, z_n$, the bundle $\Omega^{1,0}(X)$ is generated by $dz_1, \dots, dz_n$ and $\Omega^{0,1}(X)$ by $d\bar{z}_1, \dots, d\bar{z}_n$. For integers $p, q \geq 0$ we denote by $\Omega^{p,q}(X) \subseteq \Omega^{p+q}_{\CC}(X)$ the subbundle with local generators
+\[
+    dz_I \wedge d\bar{z}_J = dz_{i_1} \wedge \cdots \wedge dz_{i_p} \wedge d\bar{z}_{j_1} \wedge \cdots \wedge d\bar{z}_{j_q},
+\]
+where $I = (i_1 < \cdots < i_p)$ and $J = (j_1 < \cdots < j_q)$ are ordered multi-indices in $\{1, \dots, n\}$. Taking exterior powers of the decomposition of $\Omega^1_{\CC}(X)$, we obtain for every $k$
+\[
+    \Omega^k_{\CC}(X) = \bigoplus_{p+q=k} \Omega^{p,q}(X).
+\]
+
+Let $A^k(X; \CC)$ be the space of smooth sections of $\Omega^k_{\CC}(X)$, that is, the complex-valued $k$-forms on $X$, and let $A^{p,q}(X)$ be the space of smooth sections of $\Omega^{p,q}(X)$. The elements of $A^{p,q}(X)$ are called \emph{forms of type $(p,q)$}, and
+\[
+    A^k(X; \CC) = \bigoplus_{p+q=k} A^{p,q}(X).
+\]
+Locally, a form of type $(p,q)$ can be written as
+\[
+    \alpha = \sum_{I,J} \alpha_{I,J} \, dz_I \wedge d\bar{z}_J,
+\]
+with $\alpha_{I,J}$ smooth complex-valued functions.
+
+\begin{lemma}\label{lem:d-type}
+    Let $\alpha$ be a smooth form of type $(p,q)$ on $X$. Then $d\alpha$ is the sum of a form of type $(p+1, q)$ and a form of type $(p, q+1)$.
+\end{lemma}
+
+\begin{definition}\label{def:dolbeault}
+    Let $\alpha$ be a smooth form of type $(p,q)$ on $X$. We define $\partial \alpha$ as the component of $d\alpha$ of type $(p+1, q)$, and $\bar{\partial} \alpha$ as the component of $d\alpha$ of type $(p, q+1)$. Thus
+    \[
+        d = \partial + \bar{\partial}.
+    \]
+\end{definition}
+
+%%TODO: soporte compacto
+
+%%TODO: Dualidad de Poincaré 
+
+
+\subsection{Dolbeault cohomology}
+
+Consider now the complex of cochains Dolbeault complex given by 
+
+
+This is known as the Dolbeault complex, from this we can define the Dolbeault cohomology module as:
+
+
+Until now we have seen that all the cohomology theories we have described are related in some way, the Dolbeault cohomology is not a exception to this, nonetheless we first need to introduce a little of harmonic theory to better understand this connection.
+
+
+\section{Harmonic Forms}
+
+
+From now on we drop the subscript $\mathrm{dR}$ and write simply $H^k(X; \RR)$ and $H^k(X; \CC)$ for the de Rham cohomology groups; by the de Rham theorem, this causes no ambiguity.
+
+Throughout this section, $X$ is a compact oriented Riemannian manifold and $\mathbb{K} \in \{\RR, \CC\}$. We write $\mathcal{A}^k(X; \mathbb{K})$ for the space of smooth $\mathbb{K}$-valued $k$-forms on $X$, and we extend $d$ to complex-valued forms $\CC$-linearly.
+
+The Riemannian metric induces a pointwise inner product $\langle \cdot, \cdot \rangle$ on differential forms, and hence an $L^2$ inner product
+\[
+    (\alpha, \beta)_{L^2} = \int_X \langle \alpha, \beta \rangle \, \mathrm{vol},
+\]
+where $\mathrm{vol}$ is the Riemannian volume form (for complex-valued forms, we use the corresponding Hermitian product). By Stokes' theorem, the exterior derivative has a formal adjoint: there is a unique differential operator $d^* : \mathcal{A}^{k+1}(X; \mathbb{K}) \to \mathcal{A}^{k}(X; \mathbb{K})$ such that
+\[
+    (\alpha, d\beta)_{L^2} = (d^*\alpha, \beta)_{L^2}, \qquad \alpha \in \mathcal{A}^{k+1}(X; \mathbb{K}), \ \beta \in \mathcal{A}^{k}(X; \mathbb{K}).
+\]
+
+\begin{definition}
+    The \emph{Laplacian} of $X$ is the operator $\Delta_d := d d^* + d^* d : \mathcal{A}^k(X; \mathbb{K}) \to \mathcal{A}^k(X; \mathbb{K})$.
+\end{definition}
+
+\begin{definition}
+    The space of \emph{harmonic $k$-forms} on $X$ is
+    \[
+        \mathcal{H}^k(X; \mathbb{K}) := \{ \alpha \in \mathcal{A}^k(X; \mathbb{K}) : \Delta_d \alpha = 0 \}.
+    \]
+\end{definition}
+
+\begin{lemma}\label{lem:harmonic-closed-coclosed}
+    A form $\alpha$ is harmonic if and only if it is closed and coclosed, that is, $d\alpha = 0$ and $d^*\alpha = 0$.
+\end{lemma}
+
+\begin{proof}
+    One implication is immediate. Conversely, $(\Delta_d \alpha, \alpha)_{L^2} = \|d\alpha\|^2_{L^2} + \|d^*\alpha\|^2_{L^2}$, so $\Delta_d \alpha = 0$ forces $d\alpha = 0$ and $d^*\alpha = 0$.
+\end{proof}
+
+\begin{theorem}[Hodge decomposition of forms]\label{thm:hodge-decomposition-forms}
+    For every $k$ there is an orthogonal direct sum decomposition
+    \[
+        \mathcal{A}^k(X; \mathbb{K}) = \mathcal{H}^k(X; \mathbb{K}) \oplus d\mathcal{A}^{k-1}(X; \mathbb{K}) \oplus d^*\mathcal{A}^{k+1}(X; \mathbb{K}).
+    \]
+\end{theorem}
+
+\begin{proof}
+    See \cite{voisinHODGETHEORYCOMPLEX}.
+\end{proof}
+
+This decomposition shows that harmonic forms represent cohomology classes, as we now make precise.
+
+\begin{theorem}[Hodge]\label{thm:hodge}
+    The map $\mathcal{H}^k(X; \mathbb{K}) \to H^k(X; \mathbb{K})$, $\alpha \mapsto [\alpha]$, is an isomorphism. In particular, $\mathcal{H}^k(X; \mathbb{K})$ is finite dimensional and every cohomology class has a unique harmonic representative.
+\end{theorem}
+
+\begin{proof}
+    By Lemma~\ref{lem:harmonic-closed-coclosed}, harmonic forms are closed, so the map is well defined. Let $\alpha$ be a closed form and write $\alpha = h + d\beta + d^*\gamma$ as in Theorem~\ref{thm:hodge-decomposition-forms}. Since $dh = 0$ and $d d\beta = 0$, we get $d d^*\gamma = 0$, hence $\|d^*\gamma\|^2_{L^2} = (\gamma, d d^*\gamma)_{L^2} = 0$, that is, $d^*\gamma = 0$. Therefore the closed forms are exactly $\mathcal{H}^k(X; \mathbb{K}) \oplus d\mathcal{A}^{k-1}(X; \mathbb{K})$, which gives surjectivity (every closed form is cohomologous to the harmonic form $h$) and injectivity (since the sum is direct, a harmonic form that is exact is zero).
+\end{proof}
+
+
+\section{K\"ahler Manifolds}
+
+Throughout this section, $X$ is a complex manifold of complex dimension $n$, with almost complex structure $I$.
+
+\begin{definition}
+    A \emph{Hermitian metric} on $X$ is a smoothly varying Hermitian inner product $h$ on the tangent spaces of $X$, regarded as complex vector spaces via $I$. Writing $h = g - i\omega$, the real part $g$ is a Riemannian metric invariant under $I$, and
+    \[
+        \omega(u, v) = g(Iu, v)
+    \]
+    is a real $2$-form, which is of type $(1,1)$ because $\omega(Iu, Iv) = \omega(u, v)$, as follows from the $I$-invariance of $g$. The form $\omega$ is called the \emph{Kähler form} of $h$.
+\end{definition}
+
+\begin{definition}
+    A Hermitian metric $h$ on $X$ is called \emph{K\"ahler} if its Kähler form is closed, $d\omega = 0$. A \emph{K\"ahler manifold} is a complex manifold equipped with a Kähler metric.
+\end{definition}
+
+\begin{lemma}
+    The Riemannian volume form associated with a Hermitian metric $h$ on $X$ is $\dfrac{\omega^n}{n!}$.
+\end{lemma}
+
+\begin{proof}
+    This is pointwise linear algebra. Let $e_1, Ie_1, \dots, e_n, Ie_n$ be an orthonormal basis of a tangent space for $g$, with dual basis $e^1, f^1, \dots, e^n, f^n$. Since $\omega(e_i, Ie_i) = g(Ie_i, Ie_i) = 1$, we have $\omega = \sum_i e^i \wedge f^i$, hence $\omega^n = n!\, e^1 \wedge f^1 \wedge \cdots \wedge e^n \wedge f^n$, which is $n!$ times the volume form for the canonical orientation of $X$.
+\end{proof}
+
+\begin{proposition}\label{prop:kahler-normal-coordinates}
+    Let $h$ be a Kähler metric on $X$. Then, in a neighborhood of each point $x \in X$, there exist holomorphic coordinates $z_1, \dots, z_n$ centred at $x$ such that the matrix
+    \[
+        h_{ij} = h\!\left(\frac{\partial}{\partial z_i}, \frac{\partial}{\partial z_j}\right)
+    \]
+    of $h$ in these coordinates satisfies $h_{ij} = \delta_{ij} + O\big(\textstyle\sum_k |z_k|^2\big)$.
+\end{proposition}
+
+\begin{proof}
+    See \cite[Prop.~3.14]{voisinHODGETHEORYCOMPLEX}.
+\end{proof}
+
+From now on we extend $d^*$ and $\Delta_d$ to complex-valued forms $\CC$-linearly, and we denote by $\partial^*$ and $\bar\partial^*$ the formal adjoints of $\partial$ and $\bar\partial$ for the $L^2$ Hermitian product induced by $h$. Let $\Delta_\partial := \partial\partial^* + \partial^*\partial$ and $\Delta_{\bar\partial} := \bar\partial\bar\partial^* + \bar\partial^*\bar\partial$.
+
+\begin{theorem}[Kähler identities]\label{thm:kahler-identities}
+    Let $X$ be a Kähler manifold. Then
+    \[
+        \Delta_d = 2\Delta_\partial = 2\Delta_{\bar\partial}.
+    \]
+    In particular, $\Delta_d$ preserves the type of forms: it maps $\mathcal{A}^{p,q}(X)$ to itself.
+\end{theorem}
+
+\begin{proof}
+    See \cite[Thm.~6.7]{voisinHODGETHEORYCOMPLEX}. The last assertion holds because $\Delta_{\bar\partial}$ maps $(p,q)$-forms to $(p,q)$-forms: $\bar\partial$ raises $q$ by one and $\bar\partial^*$ lowers it by one.
+\end{proof}
+
+From now on, $X$ is moreover compact (and oriented by its complex structure).
+
+\begin{corollary}\label{cor:harmonic-components}
+    If $\alpha$ is a harmonic $k$-form on a compact Kähler manifold, then each of its components $\alpha^{p,q}$ of type $(p,q)$, $p + q = k$, is also harmonic.
+\end{corollary}
+
+\begin{proof}
+    Since $\Delta_d$ preserves the type, $\Delta_d(\alpha^{p,q}) = (\Delta_d\alpha)^{p,q} = 0$.
+\end{proof}
+
+\begin{definition}
+    For $p + q = k$, let $\mathcal{H}^{p,q}(X) := \mathcal{H}^k(X; \CC) \cap \mathcal{A}^{p,q}(X)$ be the space of harmonic forms of type $(p,q)$. By Corollary~\ref{cor:harmonic-components},
+    \[
+        \mathcal{H}^k(X; \CC) = \bigoplus_{p+q=k} \mathcal{H}^{p,q}(X).
+    \]
+    Since $\Delta_d = 2\Delta_{\bar\partial}$, these are also the $(p,q)$-forms that are harmonic for $\bar\partial$. Let $H^{p,q}(X) \subseteq H^{p+q}(X; \CC)$ be the image of $\mathcal{H}^{p,q}(X)$ under the isomorphism of Theorem~\ref{thm:hodge}, and let $h^{p,q}(X) := \dim_{\CC} H^{p,q}(X)$ be the \emph{Hodge numbers} of $X$.
+\end{definition}
+
+\begin{theorem}[Hodge decomposition]\label{thm:hodge-decomposition}
+    Let $X$ be a compact Kähler manifold. Then
+    \[
+        H^k(X; \CC) = \bigoplus_{p+q=k} H^{p,q}(X).
+    \]
+\end{theorem}
+
+\begin{proof}
+    By Theorem~\ref{thm:hodge}, $H^k(X; \CC) \cong \mathcal{H}^k(X; \CC)$, and by the previous definition the latter is the direct sum of the spaces $\mathcal{H}^{p,q}(X)$.
+\end{proof}
+
+This decomposition is called the \emph{Hodge decomposition} of the cohomology of a compact Kähler manifold.
+
+\begin{corollary}\label{cor:hodge-symmetry}
+    Complex conjugation, which acts on $H^{k}(X; \CC) = H^{k}(X; \RR) \otimes_{\RR} \CC$, satisfies $\overline{H^{p,q}(X)} = H^{q,p}(X)$. In particular, $h^{p,q}(X) = h^{q,p}(X)$.
+\end{corollary}
+
+\begin{proof}
+    The operator $\Delta_d$ is real, so conjugation preserves harmonic forms, and it exchanges forms of type $(p,q)$ and $(q,p)$. Moreover $[\bar\alpha] = \overline{[\alpha]}$ for closed forms $\alpha$.
+\end{proof}
+
+\begin{corollary}\label{cor:odd-betti}
+    The odd Betti numbers $b_{2k+1}(X) = \dim_{\CC} H^{2k+1}(X; \CC)$ of a compact Kähler manifold are even.
+\end{corollary}
+
+\begin{proof}
+    By Theorem~\ref{thm:hodge-decomposition}, $b_{2k+1}(X) = \sum_{p+q=2k+1} h^{p,q}(X)$. Since $p + q$ is odd, $p \neq q$, and by Corollary~\ref{cor:hodge-symmetry} the terms $h^{p,q}$ and $h^{q,p}$ are equal, so they pair up and the sum is even.
+\end{proof}
+
+
+
+
