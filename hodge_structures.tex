@@ -155,28 +155,33 @@ From now on we will write $H^k(X; \RR)$ and $H^k(X; \CC)$ for the Rham modules o
 	H^k(X;\ZZ) \otimes \RR = H^k(X,\RR), \quad H^k(X;\ZZ) \otimes \RR = H^k(X,\CC), \quad H^k(X;\RR) \otimes \CC = H^k(X,\CC)
 \]
 
-If instead of considering differential forms, restrict to the compactly supported forms, that is $\omega \in A^k(X)$ such that
+If, instead of arbitrary differential forms, we consider only those with compact support, we obtain another cohomology theory. The \emph{support} of a form $\omega \in A^k(X)$ is
 \[
-	\operatorname{sup}(\omega) := \overline{\{x \in X: \omega(x)=0\}}
-\] 
-then, we have a cochain complex with the differential operator and then can define its cohomology modules 
-\[
-	H_c^k(X;\RR)
+    \operatorname{supp}(\omega) := \overline{\{x \in X : \omega(x) \neq 0\}},
 \]
+and we denote by $A^k_c(X) \subseteq A^k(X)$ the space of $k$-forms with compact support. Since $\operatorname{supp}(d\omega) \subseteq \operatorname{supp}(\omega)$, the exterior derivative maps $A^k_c(X)$ to $A^{k+1}_c(X)$, and we obtain a cochain complex.
 
-If $X$ is a compact variety both cohomologies coincide: 
+\begin{definition}
+    The \emph{$k$-th de Rham cohomology group with compact support} of $X$ is
+    \[
+        H^k_c(X;\RR) := \frac{\ker\big(d : A^k_c(X) \to A^{k+1}_c(X)\big)}{\operatorname{im}\big(d : A^{k-1}_c(X) \to A^{k}_c(X)\big)}.
+    \]
+\end{definition}
 
+If $X$ is compact, every form has compact support, so $A^k_c(X) = A^k(X)$ and both cohomologies coincide: $H^k_c(X;\RR) = H^k(X;\RR)$.
 
+The two theories are related by the following duality.
 
-
-
-\begin{theorem}[Poincaré duality]
-	if M is an orientable manifold of dimension n, whose cohomology is not necessarily finite dimensional, then  Hq(M) = (H,'-q(M))*
+\begin{theorem}[Poincar\'e duality]\label{thm:poincare-duality}
+    Let $M$ be an oriented manifold of dimension $n$, whose cohomology is not necessarily finite dimensional. Then integration of the wedge product induces an isomorphism
+    \[
+        H^q(M;\RR) \cong \big(H^{n-q}_c(M;\RR)\big)^*.
+    \]
 \end{theorem}
-\begin{proof}
-	See \cite{bottDifferentialFormsAlgebraic1995} p.44 and remark 5.7
-\end{proof}
 
+\begin{proof}
+    See \cite[p.~44 and Rmk.~5.7]{bottDifferentialFormsAlgebraic1995}.
+\end{proof}
 \section{Complex manifolds}
 
 % This section collects the notions of complex differential geometry that are used in Section~\ref{sec:nonabelian-hodge} and in Chapter~\ref{chap:cohomology}. We follow \cite{voisinHODGETHEORYCOMPLEX}. Throughout, $X$ is a smooth manifold of dimension $2n$ and $T_{\RR}X$ denotes its real tangent bundle.
